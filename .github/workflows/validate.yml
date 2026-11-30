@@ -1,0 +1,15 @@
+name: Infrastructure documentation checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n examples/verify-portfolio.sh tests/verify-portfolio-fixtures.sh
+      - run: bash tests/verify-portfolio-fixtures.sh
